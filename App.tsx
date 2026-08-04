@@ -1,17 +1,38 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-export default function App() {
-  return (
-    <View style={styles.container}>
+export default function App() 
+{
+  const {width, height} = useWindowDimensions();
+  
+  if(height>width){
+    return (
+      <View style={styles.containerPortrait}>
       <Text>Hello Linux</Text>
       <StatusBar style="auto" />
-    </View>
-  );
+      </View>
+    );
+  }
+  if(width>height){
+    return(
+      <View style={styles.containerLandscape}>
+      <Text>Hello Linux</Text>
+      <StatusBar style="auto" />
+      </View>
+    )
+  }
 }
 
 const styles = StyleSheet.create({
-  container: {
+  containerPortrait: {
+    flexDirection: 'column',
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  containerLandscape: {
+    flexDirection: 'row',
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
