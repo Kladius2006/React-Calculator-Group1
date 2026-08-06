@@ -8,7 +8,7 @@ export default function App()
   if(height>width){
     return (
       <View style={styles.containerPortrait}>
-      <Text>Hello Idea</Text>
+      <Text style={styles.title}>Calculator</Text>
       <StatusBar style="auto" />
       </View>
     );
@@ -16,7 +16,9 @@ export default function App()
   if(width>height){
     return(
       <View style={styles.containerLandscape}>
-      <Text>Hello Linux</Text>
+        <View>
+      <Text style={styles.title}>Calculator</Text>
+        </View>
       <StatusBar style="auto" />
       </View>
     )
@@ -29,13 +31,20 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#000',
+    textAlign: 'center',
+    marginBottom: 20,
+    marginTop: 50,
   },
   containerLandscape: {
     flexDirection: 'row',
     flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'center',
     justifyContent: 'center',
   },
 });
