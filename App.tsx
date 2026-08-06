@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions, TextInput,TouchableOpacity,ScrollView } from 'react-native';
+import {calculatet} from './calculateText';
 
 export default function App() 
 {
