@@ -79,12 +79,82 @@ export default function App()
     paddingLeft: width * 0.01,
     paddingRight: width * 0.01,
     justifyContent: 'flex-start',
-  }
-  });
+  },
+  rightPanel:{
+    flex: 1,
+    paddingLeft: 20,
+    paddingRight: 50,
+ },
+  historyItem: {
+    fontSize: 18,
+    marginBottom: 8,
+ },
+ historyContainer: {
+  marginTop: 30, 
+  backgroundColor: '#fff',
+  borderWidth: 1,
+  borderColor: '#ccc',
+  borderRadius: 10,
+  padding: 10,
+  height: 400,         
+},
+historyContainerLandscape: {
+  marginTop: 40,    
+  backgroundColor: '#fff',
+  borderWidth: 1,
+  borderColor: '#ccc',
+  borderRadius: 10,
+  padding: 10,
+  height: 320,          
+},
+historyTitle: {
+  fontSize: 20,
+  fontWeight: 'bold',
+  textAlign: 'center',
+  marginBottom: 10,
+},
+clearbutton: {
+ backgroundColor: '#ff4d4d',
+ width: '25%',
+ borderRadius: 8,
+ borderWidth: 1,
+ padding: 5,
+ marginLeft: 240,
+ alignItems: 'center',
+ },
+ clearbuttonLandscape: {
+ backgroundColor: '#ff4d4d',
+ width: '25%',
+ borderRadius: 8,
+ borderWidth: 1,
+ padding: 5,
+ marginLeft: 260,
+ alignItems: 'center',
+ },
+});
 
  const [num1 , setNUm1] = useState<string>('');
  const [num2 , setNUm2] = useState<string>('');
+ const [result, setResult] = useState<number | string>('');
  const [operator , setOperator] = useState<string>('');
+ const [history, setHistory] = useState<string[]>([]);
+
+ const performCalculation = (
+    num1: string,
+    operator: string,
+    num2: string
+  ) => {
+    setOperator(operator);
+    const answer = calculatet(num1, operator, num2);
+
+    setResult(answer);
+
+    setHistory((prevHistory) => [
+      `${num1} ${operator} ${num2} = ${answer}`,
+      ...prevHistory,
+    ]);
+  };
+
   if(height>width){
    return (
     <View style={styles.containerPortrait}>
@@ -109,21 +179,41 @@ export default function App()
       </View>
 
       <View style={styles.RowBetweenContainer}>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={() =>performCalculation(num1, '+', num2)}>
       <Text style={styles.buttonText}>+</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={() =>performCalculation(num1, '-', num2)}>
       <Text style={styles.buttonText}>-</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={() =>performCalculation(num1, '*', num2)}>
       <Text style={styles.buttonText}>*</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={() =>performCalculation(num1, '/', num2)}>
       <Text style={styles.buttonText}>/</Text>
       </TouchableOpacity>
       </View>
 
+      <View style={styles.historyContainer}>
+        <Text style={styles.historyTitle}>History</Text>
+
+        <TouchableOpacity style={styles.clearbutton} onPress={() => setHistory([])}>
+          <Text style={styles.buttonText}>Clear</Text>
+        </TouchableOpacity>
+
+        <ScrollView>
+          {history.length === 0 ? (
+          <Text style={styles.historyItem}>No history yet.</Text>
+          ) : (
+          history.map((item, index) => (
+          <Text key={index} style={styles.historyItem}>
+            {item}
+          </Text>
+          ))
+        )}
+        </ScrollView>
       </View>
+
+    </View>
    );
  }
  if(width>height){
@@ -151,19 +241,41 @@ export default function App()
       </View>
 
       <View style={styles.RowBetweenContainer}>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={() =>performCalculation(num1, '+', num2)}>
       <Text style={styles.buttonText}>+</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={() =>performCalculation(num1, '-', num2)}>
       <Text style={styles.buttonText}>-</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={() =>performCalculation(num1, '*', num2)}>
       <Text style={styles.buttonText}>*</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={() =>performCalculation(num1, '/', num2)}>
       <Text style={styles.buttonText}>/</Text>
       </TouchableOpacity>
       </View>
+      </View>
+
+      <View style={styles.rightPanel}>
+        <View style={styles.historyContainerLandscape}>
+          <Text style={styles.historyTitle}>History</Text>
+
+          <TouchableOpacity style={styles.clearbuttonLandscape} onPress={() => setHistory([])}>
+            <Text style={styles.buttonText}>Clear</Text>
+          </TouchableOpacity>
+
+          <ScrollView>
+            {history.length === 0 ? (
+            <Text style={styles.historyItem}>No history yet.</Text>
+            ) : (
+            history.map((item, index) => (
+            <Text key={index} style={styles.historyItem}>
+              {item}
+            </Text>
+            ))
+          )}
+          </ScrollView>
+        </View>
       </View>
 
      </View>
