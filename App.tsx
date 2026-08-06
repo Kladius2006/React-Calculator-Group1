@@ -8,7 +8,7 @@ export default function App()
   if(height>width){
     return (
       <View style={styles.containerPortrait}>
-      <Text>Hello everyone</Text>
+      <Text>Hello</Text>
       <StatusBar style="auto" />
       </View>
     );
