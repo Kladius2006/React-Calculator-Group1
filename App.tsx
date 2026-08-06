@@ -1,5 +1,5 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, Text, View, useWindowDimensions, TextInput,TouchableOpacity,ScrollView } from 'react-native';
 
 export default function App() 
 {
@@ -9,7 +9,6 @@ export default function App()
     return (
       <View style={styles.containerPortrait}>
       <Text>Hello Idea</Text>
-      <StatusBar style="auto" />
       </View>
     );
   }
@@ -17,7 +16,6 @@ export default function App()
     return(
       <View style={styles.containerLandscape}>
       <Text>Hello everyone</Text>
-      <StatusBar style="auto" />
       </View>
     )
   }
