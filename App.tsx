@@ -21,16 +21,16 @@ export default function App()
    marginTop: height * 0.01,
  },
   button: {
-   backgroundColor: '#000000',
-   padding: 10,
-   borderRadius: 8,
-   width: width * 0.2,
-   alignItems: 'center',
-   marginHorizontal: width * 0.02,
+    flex: 1,
+    marginHorizontal: 5,
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+    backgroundColor: '#000',
   },
   buttonText: {
   color: '#fff',
-   fontSize: height * 0.01,
+   fontSize: height * 0.025,
    fontWeight: 'bold',
   },
  title: {
@@ -103,7 +103,7 @@ export default function App()
   height: 400,         
 },
 historyContainerLandscape: {
-  marginTop: 40,    
+  marginTop: 40,  
   backgroundColor: '#fff',
   borderWidth: 1,
   borderColor: '#ccc',
@@ -119,7 +119,7 @@ historyTitle: {
 },
 clearbutton: {
  backgroundColor: '#ff4d4d',
- width: '25%',
+ width: width * 0.2,
  borderRadius: 8,
  borderWidth: 1,
  padding: 5,
@@ -127,14 +127,18 @@ clearbutton: {
  alignItems: 'center',
  },
  clearbuttonLandscape: {
- backgroundColor: '#ff4d4d',
- width: '25%',
- borderRadius: 8,
- borderWidth: 1,
- padding: 5,
- marginLeft: 260,
- alignItems: 'center',
+  justifyContent: 'flex-end',
+  backgroundColor: '#ff4d4d',
+  paddingHorizontal: 16,
+  paddingVertical: 8,
+  borderRadius: 8,
  },
+  historyHeader: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  marginBottom: 10,
+  },
 });
 
  const [num1 , setNUm1] = useState<string>('');
@@ -266,12 +270,14 @@ clearbutton: {
 
       <View style={styles.rightPanel}>
         <View style={styles.historyContainerLandscape}>
+          <View style={styles.historyHeader}>
           <Text style={styles.historyTitle}>History</Text>
 
           <TouchableOpacity style={styles.clearbuttonLandscape} onPress={() => setHistory([])}>
             <Text style={styles.buttonText}>Clear</Text>
           </TouchableOpacity>
-
+          </View>
+          
           <ScrollView>
             {history.length === 0 ? (
             <Text style={styles.historyItem}>No history yet.</Text>
