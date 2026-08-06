@@ -6,23 +6,7 @@ export default function App()
 {
   const {width, height} = useWindowDimensions();
   
-  if(height>width){
-    return (
-      <View style={styles.containerPortrait}>
-      <Text>Hello Idea</Text>
-      </View>
-    );
-  }
-  if(width>height){
-    return(
-      <View style={styles.containerLandscape}>
-      <Text>Hello everyone</Text>
-      </View>
-    )
-  }
-}
-
-const styles = StyleSheet.create({
+  const styles = StyleSheet.create({
   containerPortrait: {
     flexDirection: 'column',
     flex: 1,
@@ -37,4 +21,73 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+  RowBetweenContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: height * 0.005,
+    marginTop: height * 0.005,
+  },
+  button: {
+    backgroundColor: '#000000',
+    padding: 10,
+    borderRadius: 8,
+    width: width * 0.2,
+    alignItems: 'center',
+    marginHorizontal: width * 0.02,
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: height * 0.01,
+    fontWeight: 'bold',
+  },
+  });
+
+  if(height>width){
+    return (
+      <View style={styles.containerPortrait}>
+      <Text>Hello Idea</Text>
+
+      <View style={styles.RowBetweenContainer}>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>+</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>-</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>*</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>/</Text>
+      </TouchableOpacity>
+      </View>
+
+
+    
+      </View>
+    );
+  }
+  if(width>height){
+    return(
+      <View style={styles.containerLandscape}>
+      <Text>Hello everyone</Text>
+
+      <View style={styles.RowBetweenContainer}>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>+</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>-</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>*</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>/</Text>
+      </TouchableOpacity>
+      </View>
+
+      </View>
+    )
+  }
+}
