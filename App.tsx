@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions, TextInput,TouchableOpacity,ScrollView } from 'react-native';
-import {calculatet} from './calculateText';
+import { useState } from 'react';
+import { StyleSheet, Text,TextInput, View, useWindowDimensions} from 'react-native';
 
 
 export default function App()
@@ -34,7 +33,7 @@ export default function App()
 
     </View>
 
-     <StatusBar style="auto" />
+    
     </View>
    );
  }
@@ -42,7 +41,6 @@ export default function App()
    return(
      <View style={styles.containerLandscape}>
        <Text style={styles.resultText}>Calculator</Text>
-     <StatusBar style="auto" />
      </View>
    )
  }
@@ -102,8 +100,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     alignSelf: 'center',
   },
-  
-
 });
 
 
