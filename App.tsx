@@ -1,53 +1,12 @@
 import { useState } from 'react';
-import { StyleSheet, Text,TextInput, View, useWindowDimensions} from 'react-native';
-
+import { StyleSheet, Text,TextInput, View, useWindowDimensions, TouchableOpacity,ScrollView} from 'react-native';
+import {calculatet} from './calculateText';
 
 export default function App()
 {
  const {width, height} = useWindowDimensions();
- const [num1 , setNUm1] = useState<string>('');
- const [num2 , setNUm2] = useState<string>('');
- const [operator , setOperator] = useState<string>('');
-  if(height>width){
-   return (
-    <View style={styles.containerPortrait}>
 
-     <Text style={styles.title}>Calculator</Text>
-     <View style={styles.inputRow}>
-        <TextInput style={styles.input}
-           keyboardType='numeric'
-           onChangeText = {setNUm1}
-           value = {num1}>
-        </TextInput>
-
-        <Text style={styles.resultText}>{operator}</Text>
-
-       <TextInput style={styles.input}
-           keyboardType='numeric'
-           onChangeText = {setNUm2}
-           value = {num2}>
-       </TextInput>
-       <Text style={styles.resultText}>=</Text>
-      <View style={styles.resultContainer}>
-      </View>
-
-    </View>
-
-    
-    </View>
-   );
- }
- if(width>height){
-   return(
-     <View style={styles.containerLandscape}>
-       <Text style={styles.resultText}>Calculator</Text>
-     </View>
-   )
- }
-}
-
-
-const styles = StyleSheet.create({
+ const styles = StyleSheet.create({
  containerPortrait: {
    flexDirection: 'column',
    flex: 1,
@@ -55,6 +14,25 @@ const styles = StyleSheet.create({
    alignItems: 'center',
    justifyContent: 'flex-start',
  },
+ RowBetweenContainer: {
+   flexDirection: 'row',
+   justifyContent: 'space-between',
+   marginBottom: height * 0.01,
+   marginTop: height * 0.01,
+ },
+  button: {
+   backgroundColor: '#000000',
+   padding: 10,
+   borderRadius: 8,
+   width: width * 0.2,
+   alignItems: 'center',
+   marginHorizontal: width * 0.02,
+  },
+  buttonText: {
+  color: '#fff',
+   fontSize: height * 0.01,
+   fontWeight: 'bold',
+  },
  title: {
    fontSize: 20,
    fontWeight: 'bold',
@@ -78,12 +56,7 @@ const styles = StyleSheet.create({
    fontSize: 22,
    textAlign: 'center',
    padding: 10,
- },
-  inputRow:{
-    flexDirection: 'row',
-    marginBottom: 40,
-    justifyContent: 'space-between',
-    gap: 20,
+   marginHorizontal: width * 0.02,
   },
   resultContainer:{
     width: '30%',
@@ -93,6 +66,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     padding: 15,
     alignContent: 'center',
+    marginHorizontal: width * 0.02,
   },
   resultText:{
     color:'#000',
@@ -100,7 +74,102 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     alignSelf: 'center',
   },
-});
+  leftPanel:{
+    flex: 1,
+    paddingLeft: width * 0.01,
+    paddingRight: width * 0.01,
+    justifyContent: 'flex-start',
+  }
+  });
+
+ const [num1 , setNUm1] = useState<string>('');
+ const [num2 , setNUm2] = useState<string>('');
+ const [operator , setOperator] = useState<string>('');
+  if(height>width){
+   return (
+    <View style={styles.containerPortrait}>
+
+     <Text style={styles.title}>Calculator</Text>
+     <View style={styles.RowBetweenContainer}>
+        <TextInput style={styles.input}
+           keyboardType='numeric'
+           onChangeText = {setNUm1}
+           value = {num1}>
+        </TextInput>
+
+        <Text style={styles.resultText}>{operator}</Text>
+
+       <TextInput style={styles.input}
+           keyboardType='numeric'
+           onChangeText = {setNUm2}
+           value = {num2}>
+       </TextInput>
+       <Text style={styles.resultText}>=</Text>
+      <View style={styles.resultContainer}></View>
+      </View>
+
+      <View style={styles.RowBetweenContainer}>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>+</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>-</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>*</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>/</Text>
+      </TouchableOpacity>
+      </View>
+
+      </View>
+   );
+ }
+ if(width>height){
+   return(
+     <View style={styles.containerLandscape}>
+      
+     <View style={styles.leftPanel}>
+     <Text style={styles.title}>Calculator</Text>
+     <View style={styles.RowBetweenContainer}>
+        <TextInput style={styles.input}
+           keyboardType='numeric'
+           onChangeText = {setNUm1}
+           value = {num1}>
+        </TextInput>
+
+        <Text style={styles.resultText}>{operator}</Text>
+
+       <TextInput style={styles.input}
+           keyboardType='numeric'
+           onChangeText = {setNUm2}
+           value = {num2}>
+       </TextInput>
+       <Text style={styles.resultText}>=</Text>
+      <View style={styles.resultContainer}></View>
+      </View>
+
+      <View style={styles.RowBetweenContainer}>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>+</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>-</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>*</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button}>
+      <Text style={styles.buttonText}>/</Text>
+      </TouchableOpacity>
+      </View>
+      </View>
+
+     </View>
+   )
+ }
+}
 
 
 
