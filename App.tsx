@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions, TextInput,TouchableOpacity,ScrollView } from 'react-native';
 import {calculatet} from './calculateText';
 
-export default function App() 
+
+export default function App()
 {
   const {width, height} = useWindowDimensions();
   
@@ -16,10 +17,18 @@ export default function App()
   },
   containerLandscape: {
     flexDirection: 'row',
-    flex: 1,
+    marginBottom: 40,
+    justifyContent: 'space-between',
+    gap: 20,
+  },
+  resultContainer:{
+    width: '30%',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#000',
     backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    padding: 15,
+    alignContent: 'center',
   },
   RowBetweenContainer: {
     flexDirection: 'row',
