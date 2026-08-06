@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text,TextInput, View, useWindowDimensions} from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, Text, View, useWindowDimensions, TextInput,TouchableOpacity,ScrollView } from 'react-native';
+import {calculatet} from './calculateText';
 
 
 export default function App()
