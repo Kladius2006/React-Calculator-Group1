@@ -74,6 +74,10 @@ export default function App()
     textAlign: 'center',
     alignSelf: 'center',
   },
+  resultValue: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
   leftPanel:{
     flex: 1,
     paddingLeft: width * 0.01,
@@ -175,7 +179,9 @@ clearbutton: {
            value = {num2}>
        </TextInput>
        <Text style={styles.resultText}>=</Text>
-      <View style={styles.resultContainer}></View>
+      <View style={styles.resultContainer}>
+        <Text style={styles.resultValue}>{result}</Text>
+      </View>
       </View>
 
       <View style={styles.RowBetweenContainer}>
@@ -237,7 +243,9 @@ clearbutton: {
            value = {num2}>
        </TextInput>
        <Text style={styles.resultText}>=</Text>
-      <View style={styles.resultContainer}></View>
+      <View style={styles.resultContainer}>
+        <Text style={styles.resultValue}>{result}</Text>
+      </View>
       </View>
 
       <View style={styles.RowBetweenContainer}>
