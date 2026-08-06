@@ -16,7 +16,7 @@ export default function App()
   if(width>height){
     return(
       <View style={styles.containerLandscape}>
-      <Text>Hello Linux</Text>
+      <Text>Hello everyone</Text>
       <StatusBar style="auto" />
       </View>
     )
