@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { StyleSheet, Text,TextInput, View, useWindowDimensions, TouchableOpacity,ScrollView} from 'react-native';
+import { StyleSheet, Text,TextInput, View, useWindowDimensions, TouchableOpacity, ScrollView, Modal} from 'react-native';
 import {calculatet} from './calculateText';
 
 export default function App()
 {
  const {width, height} = useWindowDimensions();
+ const [aboutVisible, setAboutVisible] = useState(false);
 
  const styles = StyleSheet.create({
  containerPortrait: {
@@ -139,6 +140,48 @@ clearbutton: {
   alignItems: 'center',
   marginBottom: 10,
   },
+  aboutButton: {
+  backgroundColor: '#4a90e2',
+  paddingVertical: 12,
+  borderRadius: 8,
+  marginTop: 15,
+  marginBottom: 15,
+  alignItems: 'center',
+},
+
+modalBackground: {
+  flex: 1,
+  backgroundColor: 'rgba(0,0,0,0.5)',
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+
+modalContainer: {
+  width: '85%',
+  backgroundColor: '#fff',
+  borderRadius: 12,
+  padding: 20,
+},
+
+modalTitle: {
+  fontSize: 24,
+  fontWeight: 'bold',
+  marginBottom: 15,
+  textAlign: 'center',
+},
+
+modalText: {
+  fontSize: 18,
+  marginBottom: 10,
+},
+
+closeButton: {
+  marginTop: 20,
+  backgroundColor: '#ff4d4d',
+  paddingVertical: 10,
+  borderRadius: 8,
+  alignItems: 'center',
+},
 });
 
  const [num1 , setNUm1] = useState<string>('');
@@ -203,6 +246,13 @@ clearbutton: {
       </TouchableOpacity>
       </View>
 
+      <TouchableOpacity
+        style={styles.aboutButton}
+        onPress={() => setAboutVisible(true)}
+      >
+        <Text style={styles.buttonText}>About</Text>
+      </TouchableOpacity>
+
       <View style={styles.historyContainer}>
         <Text style={styles.historyTitle}>History</Text>
 
@@ -222,6 +272,44 @@ clearbutton: {
         )}
         </ScrollView>
       </View>
+
+      <Modal
+  visible={aboutVisible}
+  animationType="slide"
+  transparent={true}
+  onRequestClose={() => setAboutVisible(false)}
+>
+  <View style={styles.modalBackground}>
+    <View style={styles.modalContainer}>
+
+      <Text style={styles.modalTitle}>About</Text>
+
+      <Text style={styles.modalText}>
+        Calculator App
+      </Text>
+
+      <Text style={styles.modalText}>
+        Version: 1.0
+      </Text>
+
+      <Text style={styles.modalText}>
+        Created using React Native and Expo.
+      </Text>
+
+      <Text style={styles.modalText}>
+        Supports portrait and landscape layouts with calculation history.
+      </Text>
+
+      <TouchableOpacity
+        style={styles.closeButton}
+        onPress={() => setAboutVisible(false)}
+      >
+        <Text style={styles.buttonText}>Close</Text>
+      </TouchableOpacity>
+
+    </View>
+  </View>
+  </Modal>
 
     </View>
    );
@@ -266,6 +354,14 @@ clearbutton: {
       <Text style={styles.buttonText}>/</Text>
       </TouchableOpacity>
       </View>
+
+      <TouchableOpacity
+        style={styles.aboutButton}
+        onPress={() => setAboutVisible(true)}
+      >
+        <Text style={styles.buttonText}>About</Text>
+      </TouchableOpacity>
+
       </View>
 
       <View style={styles.rightPanel}>
@@ -291,6 +387,44 @@ clearbutton: {
           </ScrollView>
         </View>
       </View>
+
+      <Modal
+  visible={aboutVisible}
+  animationType="slide"
+  transparent={true}
+  onRequestClose={() => setAboutVisible(false)}
+>
+  <View style={styles.modalBackground}>
+    <View style={styles.modalContainer}>
+
+      <Text style={styles.modalTitle}>About</Text>
+
+      <Text style={styles.modalText}>
+        Calculator App
+      </Text>
+
+      <Text style={styles.modalText}>
+        Version: 1.0
+      </Text>
+
+      <Text style={styles.modalText}>
+        Created using React Native and Expo.
+      </Text>
+
+      <Text style={styles.modalText}>
+        Supports portrait and landscape layouts with calculation history.
+      </Text>
+
+      <TouchableOpacity
+        style={styles.closeButton}
+        onPress={() => setAboutVisible(false)}
+      >
+        <Text style={styles.buttonText}>Close</Text>
+      </TouchableOpacity>
+
+    </View>
+  </View>
+  </Modal>
 
      </View>
    )
