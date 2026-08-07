@@ -297,7 +297,13 @@ closeButton: {
       </Text>
 
       <Text style={styles.modalText}>
-        Supports portrait and landscape layouts with calculation history.
+        Piyapat Khunthula 6801012610120
+      </Text>
+      <Text style={styles.modalText}>
+        Lattapon Sugeeraphan 6801012610219
+      </Text>
+      <Text style={styles.modalText}>
+        Piyawat Klaiprayoon 6801012610243
       </Text>
 
       <TouchableOpacity
